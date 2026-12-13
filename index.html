@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>San Andreas Hile Kodları</title>
-<meta name="theme-color" content="#14210f">
+<meta name="theme-color" content="#1c3a14">
 <meta name="description" content="GTA San Andreas PS4 / PS5 hile kodları — kategorilere ayrılmış Türkçe liste">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SA Kodları">
 <style>
-:root{--bg:#0e150b;--card:#18230f;--line:#2b3b1c;--txt:#f1f0e6;--mut:#a9b394;--acc:#ffb83c;--acc2:#e0562a}
+:root{--bg:#f4f1e8;--card:#ffffff;--line:#ddd5bf;--txt:#1d2316;--mut:#6b7358;--acc:#e07b10;--acc2:#c0392b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{padding-bottom:env(safe-area-inset-bottom)}
@@ -27,25 +27,26 @@ header p{margin:10px 0 0;color:#e7e3cf;font-size:13px}
 .search input:focus{border-color:var(--acc)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:13px;text-decoration:none}
+.chip{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
 main{padding:12px;max-width:760px;margin:0 auto}
 section{margin-bottom:14px;scroll-margin-top:110px}
-h2{margin:0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;font-size:17px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+h2{margin:0;box-shadow:0 1px 2px rgba(0,0,0,.06);padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;font-size:17px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
 h2 small{color:var(--mut);font-weight:400;font-size:12px}
 .list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .section.closed .list{display:none}
 .cheat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
 .cheat .n{font-weight:650;font-size:15px;margin-bottom:8px}
 .code{display:flex;flex-wrap:wrap;gap:5px}
-.k{min-width:34px;padding:5px 8px;border-radius:7px;background:#0b1007;border:1px solid #3a4d27;font-size:12px;font-weight:700;text-align:center;color:#e9eadc}
-.k.sq{color:#f3a0d4}.k.ci{color:#ff6b6b}.k.tr{color:#6ff0c0}.k.xx{color:#7fb4ff}
-.k.dir{color:var(--acc)}
+.k{min-width:34px;padding:5px 8px;border-radius:7px;background:#f5f1e4;border:1px solid #cfc6a8;font-size:12px;font-weight:700;text-align:center;color:#222}
+.k.sq{color:#b3187f}.k.ci{color:#d62828}.k.tr{color:#0a8a5e}.k.xx{color:#1d5fd1}
+.k.dir{color:#a85a05}
 .k.bad{border-color:var(--acc2);color:var(--acc2)}
 .warn{margin-top:7px;font-size:11.5px;color:var(--acc2)}
 .cp{margin-top:9px;background:none;border:1px solid var(--line);color:var(--mut);padding:6px 10px;border-radius:8px;font-size:12px}
 .empty{text-align:center;color:var(--mut);padding:30px 0}
 footer{padding:16px;text-align:center;color:var(--mut);font-size:12px}
-#install{display:none;margin:12px auto 0;background:var(--acc);color:#1a1200;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px}
+#install{display:none;margin:12px auto 0;background:#ffb83c;color:#1a1200;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -66,7 +67,7 @@ const SYM={SQUARE:["■ KARE","sq"],CIRCLE:["● DAİRE","ci"],TRIANGLE:["▲ Ü
  UP:["↑ YUKARI","dir"],DOWN:["↓ AŞAĞI","dir"],LEFT:["← SOL","dir"],RIGHT:["→ SAĞ","dir"]};
 const OK=new Set(["L1","L2","R1","R2",...Object.keys(SYM)]);
 const TXT={SQUARE:"KARE",CIRCLE:"DAİRE",TRIANGLE:"ÜÇGEN",X:"X",UP:"YUKARI",DOWN:"AŞAĞI",LEFT:"SOL",RIGHT:"SAĞ"};
-let DATA=[];const app=document.getElementById('app'),chips=document.getElementById('chips'),q=document.getElementById('q');
+let DATA=[],openId=null;const app=document.getElementById('app'),chips=document.getElementById('chips'),q=document.getElementById('q');
 const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i');
 function key(t){const s=SYM[t];const bad=!OK.has(t);return `<span class="k ${s?s[1]:''} ${bad?'bad':''}">${s?s[0]:t}</span>`}
 function render(){
@@ -74,7 +75,7 @@ function render(){
   for(const c of DATA){
     const items=c.kodlar.filter(k=>!f||norm(k.ad).includes(f)||norm(c.baslik).includes(f));
     if(!items.length)continue;n+=items.length;
-    html+=`<section class="section" id="${c.id}"><h2 onclick="this.parentElement.classList.toggle('closed')"><span>${c.ikon} ${c.baslik}</span><small>${items.length} kod</small></h2><div class="list">`;
+    html+=`<section class="section${(f||c.id===openId)?'':' closed'}" id="${c.id}"><h2 data-id="${c.id}"><span>${c.ikon} ${c.baslik}</span><small>${items.length} kod</small></h2><div class="list">`;
     for(const k of items){
       const bad=k.kod.some(t=>!OK.has(t));
       html+=`<div class="cheat"><div class="n">${k.ad}</div><div class="code">${k.kod.map(key).join('')}</div>`+
@@ -89,8 +90,21 @@ app.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;
   const t=decodeURIComponent(b.dataset.c);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{}).finally(()=>{b.textContent='Kopyalandı ✓';setTimeout(()=>b.textContent='Kopyala',1200)})});
 q.addEventListener('input',render);
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
-  chips.innerHTML=d.map(c=>`<a class="chip" href="#${c.id}" onclick="document.getElementById('${c.id}')?.classList.remove('closed')">${c.ikon} ${c.baslik}</a>`).join('');
-  render();});
+  openId=d[0].id;
+  chips.innerHTML=d.map(c=>`<button class="chip" data-id="${c.id}">${c.ikon} ${c.baslik}</button>`).join('');
+  render();setChips();});
+function setChips(){chips.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.id===openId))}
+function openCat(id){
+  if(q.value){q.value='';openId=id;render()}
+  else openId=(openId===id&&false)?null:id;
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('closed',s.id!==openId));
+  setChips();
+  const el=document.getElementById(openId);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)openCat(b.dataset.id)});
+app.addEventListener('click',e=>{const h=e.target.closest('h2');if(!h)return;const id=h.dataset.id;
+  openId=(openId===id)?null:id;
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('closed',s.id!==openId));setChips();});
 // PWA
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let dp;const ib=document.getElementById('install');

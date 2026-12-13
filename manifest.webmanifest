@@ -1,0 +1,17 @@
+{
+  "name": "San Andreas Hile Kodları",
+  "short_name": "SA Kodları",
+  "description": "GTA San Andreas PS4 / PS5 hile kodları, kategorilere ayrılmış Türkçe liste",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e150b",
+  "theme_color": "#14210f",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

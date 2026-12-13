@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>San Andreas Hile Kodları</title>
+<meta name="theme-color" content="#14210f">
+<meta name="description" content="GTA San Andreas PS4 / PS5 hile kodları — kategorilere ayrılmış Türkçe liste">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SA Kodları">
+<style>
+:root{--bg:#0e150b;--card:#18230f;--line:#2b3b1c;--txt:#f1f0e6;--mut:#a9b394;--acc:#ffb83c;--acc2:#e0562a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:env(safe-area-inset-bottom)}
+header{position:relative;padding:calc(env(safe-area-inset-top) + 22px) 16px 18px;text-align:center;background:linear-gradient(180deg,#1c3a14 0%,#3d3a14 55%,#8a3a1a 100%);border-bottom:3px solid var(--acc)}
+.logo{display:inline-block;font-weight:900;letter-spacing:.04em;line-height:1;text-transform:uppercase}
+.logo .a{display:block;font-size:34px;color:#f4f2e6;text-shadow:3px 3px 0 #000}
+.logo .b{display:block;font-size:34px;color:var(--acc);text-shadow:3px 3px 0 #000}
+header p{margin:10px 0 0;color:#e7e3cf;font-size:13px}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--line)}
+.search input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px;outline:none}
+.search input:focus{border-color:var(--acc)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:13px;text-decoration:none}
+main{padding:12px;max-width:760px;margin:0 auto}
+section{margin-bottom:14px;scroll-margin-top:110px}
+h2{margin:0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;font-size:17px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+h2 small{color:var(--mut);font-weight:400;font-size:12px}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.section.closed .list{display:none}
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cheat .n{font-weight:650;font-size:15px;margin-bottom:8px}
+.code{display:flex;flex-wrap:wrap;gap:5px}
+.k{min-width:34px;padding:5px 8px;border-radius:7px;background:#0b1007;border:1px solid #3a4d27;font-size:12px;font-weight:700;text-align:center;color:#e9eadc}
+.k.sq{color:#f3a0d4}.k.ci{color:#ff6b6b}.k.tr{color:#6ff0c0}.k.xx{color:#7fb4ff}
+.k.dir{color:var(--acc)}
+.k.bad{border-color:var(--acc2);color:var(--acc2)}
+.warn{margin-top:7px;font-size:11.5px;color:var(--acc2)}
+.cp{margin-top:9px;background:none;border:1px solid var(--line);color:var(--mut);padding:6px 10px;border-radius:8px;font-size:12px}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+footer{padding:16px;text-align:center;color:var(--mut);font-size:12px}
+#install{display:none;margin:12px auto 0;background:var(--acc);color:#1a1200;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="a">San Andreas</span><span class="b">Hile Kodları</span></div>
+  <p>PS4 / PS5 • Kategorilere ayrılmış Türkçe liste</p>
+  <button id="install">📲 Telefona Yükle</button>
+</header>
+<div class="search">
+  <input id="q" type="search" placeholder="Hile ara… (ör. jetpack, hava, silah)" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</div>
+<main id="app"></main>
+<footer>Tuş adları: KARE ■ • DAİRE ● • ÜÇGEN ▲ • X ✕ • YUKARI / AŞAĞI / SOL / SAĞ = yön tuşları</footer>
+
+<script>
+const SYM={SQUARE:["■ KARE","sq"],CIRCLE:["● DAİRE","ci"],TRIANGLE:["▲ ÜÇGEN","tr"],X:["✕ X","xx"],
+ UP:["↑ YUKARI","dir"],DOWN:["↓ AŞAĞI","dir"],LEFT:["← SOL","dir"],RIGHT:["→ SAĞ","dir"]};
+const OK=new Set(["L1","L2","R1","R2",...Object.keys(SYM)]);
+const TXT={SQUARE:"KARE",CIRCLE:"DAİRE",TRIANGLE:"ÜÇGEN",X:"X",UP:"YUKARI",DOWN:"AŞAĞI",LEFT:"SOL",RIGHT:"SAĞ"};
+let DATA=[];const app=document.getElementById('app'),chips=document.getElementById('chips'),q=document.getElementById('q');
+const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i');
+function key(t){const s=SYM[t];const bad=!OK.has(t);return `<span class="k ${s?s[1]:''} ${bad?'bad':''}">${s?s[0]:t}</span>`}
+function render(){
+  const f=norm(q.value.trim());let html='',n=0;
+  for(const c of DATA){
+    const items=c.kodlar.filter(k=>!f||norm(k.ad).includes(f)||norm(c.baslik).includes(f));
+    if(!items.length)continue;n+=items.length;
+    html+=`<section class="section" id="${c.id}"><h2 onclick="this.parentElement.classList.toggle('closed')"><span>${c.ikon} ${c.baslik}</span><small>${items.length} kod</small></h2><div class="list">`;
+    for(const k of items){
+      const bad=k.kod.some(t=>!OK.has(t));
+      html+=`<div class="cheat"><div class="n">${k.ad}</div><div class="code">${k.kod.map(key).join('')}</div>`+
+      (bad?`<div class="warn">⚠ Kaynak listede bu koddaki turuncu tuş eksik veya hatalı olabilir; oyunda çalışmazsa tekrar kontrol et.</div>`:'')+
+      `<button class="cp" data-c="${encodeURIComponent(k.kod.map(t=>TXT[t]||t).join(', '))}">Kopyala</button></div>`;
+    }
+    html+='</div></section>';
+  }
+  app.innerHTML=html||'<div class="empty">Sonuç bulunamadı.</div>';
+}
+app.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;
+  const t=decodeURIComponent(b.dataset.c);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{}).finally(()=>{b.textContent='Kopyalandı ✓';setTimeout(()=>b.textContent='Kopyala',1200)})});
+q.addEventListener('input',render);
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
+  chips.innerHTML=d.map(c=>`<a class="chip" href="#${c.id}" onclick="document.getElementById('${c.id}')?.classList.remove('closed')">${c.ikon} ${c.baslik}</a>`).join('');
+  render();});
+// PWA
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dp;const ib=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.style.display='inline-block'});
+ib.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.style.display='none'};
+addEventListener('appinstalled',()=>ib.style.display='none');
+</script>
+</body>
+</html>
